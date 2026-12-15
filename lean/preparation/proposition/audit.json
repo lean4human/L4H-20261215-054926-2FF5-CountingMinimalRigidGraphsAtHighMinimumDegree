@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The threshold can exclude the simplex, which has degree d and is outside the sampled class.",
+      "clause": "countrigid",
+      "conclusion": "The ratio is the kth power of one minus a vanishing error, as in the stated asymptotic.",
+      "definitions": "The two counts distinguish all prescribed-edge high-degree labelled graphs from the minimally rigid members of that class.",
+      "dependencies": "Compare the shared leading rate for both classes, using the constrained labelled graph enumeration.",
+      "hypotheses": "The lower bound on each vertex degree is d plus one in both classes and both count the same labels.",
+      "nonvacuity": "The fixed-edition Gruda and Peled Theorem 1.2 gives the matching positive leading exponential rate.",
+      "quantifiers": "The dimension d is fixed before the order tends to infinity and the error is one real sequence tending to zero.",
+      "scope_and_credit": "Theorem 5.1(1) recalls the counting result of Gruda and Peled and cites their arXiv edition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dc57a84ff2c6a5ffd8f6f3d400bd512adff43246ae9ff8bd88a2e3aedd404835",
+  "repository": "lean4human/L4H-20261215-054926-2FF5-CountingMinimalRigidGraphsAtHighMinimumDegree",
+  "reviewer_operation": "site-review-6J0xaQZvtTutwhbeykAmcYdYnQumBV1BOm4df12E0Og",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The dimension d is fixed before the order tends to infinity and the error is one real sequence tending to zero. The ratio is the kth power of one minus a vanishing error, as in the stated asymptotic. Compare the shared leading rate for both classes, using the constrained labelled graph enumeration. Theorem 5.1(1) recalls the counting result of Gruda and Peled and cites their arXiv edition.",
+  "source_digest": "cc5dd36b49f901b6cc289154021859e67df1cf5f10b9d07a26337c903376a2b2",
+  "target_id": "proposition"
+}
