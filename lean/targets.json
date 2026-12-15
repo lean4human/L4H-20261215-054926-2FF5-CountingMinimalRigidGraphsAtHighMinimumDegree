@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FF5-CountingMinimalRigidGraphsAtHighMinimumDegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "7cc233124bf5f6e3819519ebfe01acb24b4087367bad1f42c4e2af8c2f919089",
+      "source": {
+        "revision": "8ed488d1e8917a175b81c9f521f7ddd090058597",
+        "path": "README.md",
+        "sha256": "cc5dd36b49f901b6cc289154021859e67df1cf5f10b9d07a26337c903376a2b2",
+        "authors": [
+          "Motty Gruda",
+          "Yuval Peled"
+        ],
+        "locator": "p. 15, Theorem 5.1(1)",
+        "prior_credit": "Gruda and Peled prove the estimate in their enumeration paper."
+      },
+      "reading": {
+        "en": {
+          "statement": "As $k\\to\\infty$, $m(k)=(1-o(1))^k g(k)$.",
+          "title": "Counting minimally rigid graphs with high minimum degree",
+          "value": "This identifies the exponential scale of the rigid subfamily."
+        },
+        "zh": {
+          "statement": "当 $k\\to\\infty$ 时，$m(k)=(1-o(1))^k g(k)$。",
+          "title": "高最小度条件下极小刚性图的计数",
+          "value": "这一结论确定刚性子族的指数增长尺度。"
+        }
+      }
+    }
+  }
 }
