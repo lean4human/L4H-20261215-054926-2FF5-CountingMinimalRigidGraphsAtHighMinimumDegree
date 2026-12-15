@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "7cc233124bf5f6e3819519ebfe01acb24b4087367bad1f42c4e2af8c2f919089",
-      "source": {
-        "revision": "8ed488d1e8917a175b81c9f521f7ddd090058597",
-        "path": "README.md",
-        "sha256": "cc5dd36b49f901b6cc289154021859e67df1cf5f10b9d07a26337c903376a2b2",
-        "authors": [
-          "Motty Gruda",
-          "Yuval Peled"
-        ],
-        "locator": "p. 15, Theorem 5.1(1)",
-        "prior_credit": "Gruda and Peled prove the estimate in their enumeration paper."
-      },
       "reading": {
         "en": {
           "statement": "As $k\\to\\infty$, $m(k)=(1-o(1))^k g(k)$.",
@@ -36,7 +23,44 @@
           "title": "高最小度条件下极小刚性图的计数",
           "value": "这一结论确定刚性子族的指数增长尺度。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The order threshold is allowed to depend on fixed parameters.",
+        "correspondence": {
+          "conclusion": "As $k\\to\\infty$, $m(k)=(1-o(1))^k g(k)$.",
+          "correspondence": "The vanishing sequence is inside the kth power. Convergence of the ratio to one is not assumed.",
+          "definitions": "Fix $d\\ge2$. Among labelled simple graphs on $k$ vertices with $dk-\\binom{d+1}2$ edges and minimum degree at least $d+1$, let $g(k)$ be the total and $m(k)$ the number with generic rigidity rank equal to the edge count.",
+          "hypotheses": "Fix $d\\ge2$. Among labelled simple graphs on $k$ vertices with $dk-\\binom{d+1}2$ edges and minimum degree at least $d+1$, let $g(k)$ be the total and $m(k)$ the number with generic rigidity rank equal to the edge count.",
+          "reviewer": "site-review-6J0xaQZvtTutwhbeykAmcYdYnQumBV1BOm4df12E0Og",
+          "scope": "p. 15, Theorem 5.1(1)",
+          "source_statement": "Theorem 5.1 ([17, Theorem 1.2 and Corollary 1.4]). Fix d≥ 2.\n1. The number of minimally d-rigid graphs on [k] with minimum degree at least d + 1\nis (1−o(1))k|G(d+1) k | as k→∞."
+        },
+        "dependencies": "Real matrix rank, labelled graphs, finite cardinalities and real asymptotics.",
+        "domains": "Finite simple graphs in fixed dimension at least two.",
+        "evidence": {
+          "audit_sha256": "9fcd5f80604568a9c376f1a677d830b2892bcf12a02b4893b5c49e23ad310d3d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dc57a84ff2c6a5ffd8f6f3d400bd512adff43246ae9ff8bd88a2e3aedd404835"
+        },
+        "nonvacuity": "A simplex followed by successive extensions with d independent incident constraints gives minimally rigid examples of arbitrary large orders.",
+        "preparer": "site-publication-8ed488d1e8917a175b81c9f521f7ddd090058597",
+        "reviewer": "site-review-6J0xaQZvtTutwhbeykAmcYdYnQumBV1BOm4df12E0Og",
+        "source_sha256": "cc5dd36b49f901b6cc289154021859e67df1cf5f10b9d07a26337c903376a2b2",
+        "target_digest": "7cc233124bf5f6e3819519ebfe01acb24b4087367bad1f42c4e2af8c2f919089"
+      },
+      "source": {
+        "authors": [
+          "Motty Gruda",
+          "Yuval Peled"
+        ],
+        "locator": "p. 15, Theorem 5.1(1)",
+        "path": "README.md",
+        "prior_credit": "Gruda and Peled prove the estimate in their enumeration paper.",
+        "revision": "8ed488d1e8917a175b81c9f521f7ddd090058597",
+        "sha256": "cc5dd36b49f901b6cc289154021859e67df1cf5f10b9d07a26337c903376a2b2"
+      },
+      "state": "ready",
+      "target_digest": "7cc233124bf5f6e3819519ebfe01acb24b4087367bad1f42c4e2af8c2f919089"
     }
   }
 }
