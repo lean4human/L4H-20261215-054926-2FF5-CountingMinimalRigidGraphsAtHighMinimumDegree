@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 5.1 ([17, Theorem 1.2 and Corollary 1.4]). Fix d≥ 2.\n1. The number of minimally d-rigid graphs on [k] with minimum degree at least d + 1\nis (1−o(1))k|G(d+1) k | as k→∞.",
+      "id": "countrigid",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∃ e : ℕ → ℝ, Filter.Tendsto e Filter.atTop (nhds 0) ∧\n    ∃ N : ℕ, ∀ k ≥ N,\n      (({G ∈ minRigidGraphs d k | highDegree d G} : Set _).ncard : ℝ) =\n        (1 - e k)^k * (({G : SimpleGraph (Fin k) |\n          G.edgeSet.ncard = d*k - Nat.choose (d+1) 2 ∧ highDegree d G} : Set _).ncard : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-8ed488d1e8917a175b81c9f521f7ddd090058597",
+  "reading": {
+    "en": {
+      "contribution": "This identifies the exponential scale of the rigid subfamily.",
+      "credit": "Gruda and Peled prove the estimate in their enumeration paper.",
+      "motivation": "This identifies the exponential scale of the rigid subfamily.",
+      "statement": "As $k\\to\\infty$, $m(k)=(1-o(1))^k g(k)$.",
+      "title": "Counting minimally rigid graphs with high minimum degree"
+    },
+    "zh": {
+      "contribution": "这一结论确定刚性子族的指数增长尺度。",
+      "credit": "Gruda 和 Peled 在计数论文中证明了该估计。",
+      "motivation": "这一结论确定刚性子族的指数增长尺度。",
+      "statement": "当 $k\\to\\infty$ 时，$m(k)=(1-o(1))^k g(k)$。",
+      "title": "高最小度条件下极小刚性图的计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FF5-CountingMinimalRigidGraphsAtHighMinimumDegree",
+  "review_scope": {
+    "boundary_cases": "The order threshold is allowed to depend on fixed parameters.",
+    "correspondence": {
+      "conclusion": "As $k\\to\\infty$, $m(k)=(1-o(1))^k g(k)$.",
+      "correspondence": "The vanishing sequence is inside the kth power. Convergence of the ratio to one is not assumed.",
+      "definitions": "Fix $d\\ge2$. Among labelled simple graphs on $k$ vertices with $dk-\\binom{d+1}2$ edges and minimum degree at least $d+1$, let $g(k)$ be the total and $m(k)$ the number with generic rigidity rank equal to the edge count.",
+      "hypotheses": "Fix $d\\ge2$. Among labelled simple graphs on $k$ vertices with $dk-\\binom{d+1}2$ edges and minimum degree at least $d+1$, let $g(k)$ be the total and $m(k)$ the number with generic rigidity rank equal to the edge count.",
+      "reviewer": "site-review-6J0xaQZvtTutwhbeykAmcYdYnQumBV1BOm4df12E0Og",
+      "scope": "p. 15, Theorem 5.1(1)",
+      "source_statement": "Theorem 5.1 ([17, Theorem 1.2 and Corollary 1.4]). Fix d≥ 2.\n1. The number of minimally d-rigid graphs on [k] with minimum degree at least d + 1\nis (1−o(1))k|G(d+1) k | as k→∞."
+    },
+    "dependencies": "Real matrix rank, labelled graphs, finite cardinalities and real asymptotics.",
+    "domains": "Finite simple graphs in fixed dimension at least two.",
+    "nonvacuity": "A simplex followed by successive extensions with d independent incident constraints gives minimally rigid examples of arbitrary large orders.",
+    "preparer": "site-publication-8ed488d1e8917a175b81c9f521f7ddd090058597",
+    "reviewer": "site-review-6J0xaQZvtTutwhbeykAmcYdYnQumBV1BOm4df12E0Og",
+    "source_sha256": "cc5dd36b49f901b6cc289154021859e67df1cf5f10b9d07a26337c903376a2b2",
+    "target_digest": "7cc233124bf5f6e3819519ebfe01acb24b4087367bad1f42c4e2af8c2f919089"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Motty Gruda",
+      "Yuval Peled"
+    ],
+    "locator": "p. 15, Theorem 5.1(1)",
+    "path": "README.md",
+    "prior_credit": "Gruda and Peled prove the estimate in their enumeration paper.",
+    "revision": "8ed488d1e8917a175b81c9f521f7ddd090058597",
+    "sha256": "cc5dd36b49f901b6cc289154021859e67df1cf5f10b9d07a26337c903376a2b2"
+  },
+  "source_digest": "cc5dd36b49f901b6cc289154021859e67df1cf5f10b9d07a26337c903376a2b2",
+  "sources": {
+    "README.md": {
+      "sha256": "cc5dd36b49f901b6cc289154021859e67df1cf5f10b9d07a26337c903376a2b2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef completesClique {n : ℕ} (d : ℕ) (G H : SimpleGraph (Fin n)) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ v w, H.Adj v w ↔ G.Adj v w ∨ (v = x ∧ w = y) ∨ (v = y ∧ w = x)) ∧\n    ∃ S : Finset (Fin n), S.card = d + 2 ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ v ∈ S, ∀ w ∈ S, v ≠ w → H.Adj v w\n\ndef minRigidGraphs (d n : ℕ) : Set (SimpleGraph (Fin n)) :=\n  {G | G.edgeSet.ncard = d * n - Nat.choose (d + 1) 2 ∧\n    ∀ p : Fin n → Fin d → ℝ,\n      AlgebraicIndependent ℚ (fun z : Fin n × Fin d => p z.1 z.2) → rankRigid G p}\n\ndef coreVertices {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) : Set (Fin n) :=\n  {v | ∃ S : Set (Fin n), v ∈ S ∧ ∀ u ∈ S, d+1 ≤ (G.neighborSet u ∩ S).ncard}\n\ndef highDegree {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) :=\n  ∀ u, d+1 ≤ (G.neighborSet u).ncard\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d → ∃ e : ℕ → ℝ, Filter.Tendsto e Filter.atTop (nhds 0) ∧\n    ∃ N : ℕ, ∀ k ≥ N,\n      (({G ∈ minRigidGraphs d k | highDegree d G} : Set _).ncard : ℝ) =\n        (1 - e k)^k * (({G : SimpleGraph (Fin k) |\n          G.edgeSet.ncard = d*k - Nat.choose (d+1) 2 ∧ highDegree d G} : Set _).ncard : ℝ)",
+    "state": "preparing",
+    "target_digest": "7cc233124bf5f6e3819519ebfe01acb24b4087367bad1f42c4e2af8c2f919089"
+  },
+  "target_id": "proposition"
+}
